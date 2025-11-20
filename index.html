@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rafi Athallah</title>
 
     <meta property="og:title" content="Rafi Athallah | Software Engineer & Game Developer">
-    <meta property="og:description" content="Explore my portfolio projects, blog, and research in software engineering, game development, and security.">
+    <meta property="og:description"
+        content="Explore my portfolio projects, blog, and research in software engineering, game development, and security.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rafi3.netlify.app/">
 
@@ -16,6 +18,9 @@
 
     <link rel="canonical" href="https://rafi3.netlify.app/">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
@@ -23,23 +28,29 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8F6XG0LD4"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-J8F6XG0LD4');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J8F6XG0LD4');
     </script>
 </head>
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-            <div class="container" style="background-color: rgb(66, 66, 66);">
-                <a class="navbar-brand href="#">Rafi Athallah</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+        <nav class="modern-navbar navbar-expand-md">
+            <div class="nav-container">
+                <a class="nav-brand" href="#">Rafi Athallah</a>
+                <button class="nav-toggle" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ml-auto">
-                        <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                         <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
                     </ul>
@@ -48,24 +59,67 @@
         </nav>
     </header>
 
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Hi, I'm Rafi Athallah</span>
+                </h1>
+                <p class="hero-subtitle">Software Engineer & Game Developer</p>
+                <p class="hero-description">Crafting digital experiences with code and creativity</p>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
     <div class="container mt-4">
         <section id="about" class="text-center">
-            <img src="./public/fotosaya.jpg" alt="Rafi Athallah" class="profile-pic img-fluid">
-            <h2>About Me</h2>
-            <p id="deskripsi">Hi there! My name is Rafi Athallah I'm %tahunrek% years old and I'm a software engineer based in Pontianak, Indonesia. I have experience working with HTML, CSS, JavaScript, Typescript, Python, C#, and various web frameworks such as React and NextJS. I'm passionate about creating user-friendly that provide a great user experience. When I'm not coding, I enjoy playing game!</p>
-            <h3>Connect with me:</h3>
-            <ul class="social-media list-inline">
-                <li class="list-inline-item"><a href="https://www.instagram.com/rafi._athallah/" target="_blank"><i class="bi bi-instagram"></i> Instagram</a></li>
-                <li class="list-inline-item"><a href="https://www.youtube.com/channel/UCjvN4chMZcwe0mMPKVDoWoA/" target="_blank"><i class="bi bi-youtube"></i> YouTube</a></li>
-                <li class="list-inline-item"><a href="https://github.com/rafiathallah3" target="_blank"><i class="bi bi-github"></i> GitHub</a></li>
-                <li class="list-inline-item"><a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank"><i class="bi bi-linkedin"></i> Linkedin</a></li>
-            </ul>
+            <div class="about-wrapper">
+                <img src="./public/fotosaya.jpg" alt="Rafi Athallah" class="profile-pic img-fluid">
+                <h2 class="section-title">About Me</h2>
+                <p id="deskripsi" class="about-text">Hi there! My name is Rafi Athallah, I'm <span id="age"></span> years old and I'm a software engineer
+                    based in Pontianak, Indonesia. I have experience working with HTML, CSS, JavaScript, Typescript, Python,
+                    C#, and various web frameworks such as React and NextJS. I'm passionate about creating user-friendly
+                    applications that provide a great user experience. When I'm not coding, I enjoy playing games!</p>
+                <h3 class="connect-title">Connect with me</h3>
+                <ul class="social-media list-inline">
+                    <li class="list-inline-item">
+                        <a href="https://www.instagram.com/rafi._athallah/" target="_blank" class="social-link">
+                            <i class="bi bi-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://www.youtube.com/@rafiathallah6364/" target="_blank" class="social-link">
+                            <i class="bi bi-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://github.com/rafiathallah3" target="_blank" class="social-link">
+                            <i class="bi bi-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank" class="social-link">
+                            <i class="bi bi-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <section id="projects">
-            <div class="d-flex justify-content-between align-items-center mb-3 batas">
-                <h2>Projects</h2>
-                <h2 id="berapaProject">(INFINITE)</h2>
+            <div class="section-header">
+                <h2 class="section-title">Projects</h2>
+                <div class="project-count" id="berapaProject">∞ Infinite</div>
             </div>
             <div class="row">
                 <div class="col-md-4">
@@ -73,8 +127,10 @@
                         <img src="./public/project/lemparbola.png" class="card-img-top img-fluid" alt="Lempar Bola">
                         <div class="card-body">
                             <h5 class="card-title">Lempar Bola</h5>
-                            <p class="card-text">Lempar Bola is a recreation game called Balls? created by Dani. This game was made in Unity Engine and created on May 11th 2021</p>
-                            <a href="./public/project/Bolav3.apk" target="_blank" class="github-link">Download Game (.APK)</a>
+                            <p class="card-text">Lempar Bola is a recreation game called Balls? created by Dani. This
+                                game was made in Unity Engine and created on May 11th 2021</p>
+                            <a href="./public/project/Bolav3.apk" target="_blank" class="github-link">Download Game
+                                (.APK)</a>
                         </div>
                     </div>
                 </div>
@@ -83,8 +139,10 @@
                         <img src="./public/project/autoclicker.png" class="card-img-top img-fluid" alt="Auto Clicker">
                         <div class="card-body">
                             <h5 class="card-title">Auto Clicker</h5>
-                            <p class="card-text">Auto clicker is to automate the clicking using python, this project was made in python and created on Janury 5th 2022</p>
-                            <a href="https://github.com/rafiathallah3/Membuat-Auto-clicker" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Auto clicker is to automate the clicking using python, this project was
+                                made in python and created on Janury 5th 2022</p>
+                            <a href="https://github.com/rafiathallah3/Membuat-Auto-clicker" target="_blank"
+                                class="github-link">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -93,8 +151,10 @@
                         <img src="./public/project/macro.png" class="card-img-top img-fluid" alt="Macro Recorder">
                         <div class="card-body">
                             <h5 class="card-title">Macro Recorder</h5>
-                            <p class="card-text">Macro recorder is to records macros for playback at a later time, this project was made in python and created on February 3th 2022</p>
-                            <a href="https://github.com/rafiathallah3/Membuat-Macro-Recorder" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Macro recorder is to records macros for playback at a later time, this
+                                project was made in python and created on February 3th 2022</p>
+                            <a href="https://github.com/rafiathallah3/Membuat-Macro-Recorder" target="_blank"
+                                class="github-link">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -103,18 +163,22 @@
                         <img src="./public/project/raport.png" class="card-img-top img-fluid" alt="Grade Report">
                         <div class="card-body">
                             <h5 class="card-title">Grade Report</h5>
-                            <p class="card-text">All my grade from 10th grade to 12th grade, this website was made in React and created on August 2nd 2022</p>
+                            <p class="card-text">All my grade from 10th grade to 12th grade, this website was made in
+                                React and created on August 2nd 2022</p>
                             <a href="https://nilai-raport.netlify.app/" target="_blank" class="github-link">Website</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <img src="./public/project/otomatismakan.png" class="card-img-top img-fluid" alt="Pet food automation">
+                        <img src="./public/project/otomatismakan.png" class="card-img-top img-fluid"
+                            alt="Pet food automation">
                         <div class="card-body">
                             <h5 class="card-title">Pet food automation</h5>
-                            <p class="card-text">Pet food automation is an arduino project that will drop a pet food into a bowl in a certain time. This was created on February 3rd 2023</p>
-                            <a href="https://www.youtube.com/watch?v=zFCCdXAJvU0&ab_channel=RafiAthallah" target="_blank" class="github-link">Video</a>
+                            <p class="card-text">Pet food automation is an arduino project that will drop a pet food
+                                into a bowl in a certain time. This was created on February 3rd 2023</p>
+                            <a href="https://www.youtube.com/watch?v=zFCCdXAJvU0&ab_channel=RafiAthallah"
+                                target="_blank" class="github-link">Video</a>
                         </div>
                     </div>
                 </div>
@@ -123,7 +187,8 @@
                         <img src="./public/project/calculator.jpg" class="card-img-top img-fluid" alt="Macro Recorder">
                         <div class="card-body">
                             <h5 class="card-title">Calculator</h5>
-                            <p class="card-text">Calculator is fun arduino project that work like a normal calculator but bigger. This was created on February 5th 2023</p>
+                            <p class="card-text">Calculator is fun arduino project that work like a normal calculator
+                                but bigger. This was created on February 5th 2023</p>
                         </div>
                     </div>
                 </div>
@@ -132,18 +197,25 @@
                         <img src="./public/project/soalkoding.png" class="card-img-top img-fluid" alt="Soalkoding">
                         <div class="card-body">
                             <h5 class="card-title">Soalkoding</h5>
-                            <p class="card-text">Soalkoding is a website to practice your programming skill by solving coding question, this project was made in NextJS, MongoDB and started on August 17th 2022 and finished on 22nd April 2023</p>
-                            <a href="https://github.com/rafiathallah3/soalkoding" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Soalkoding is a website to practice your programming skill by solving
+                                coding question, this project was made in NextJS, MongoDB and started on August 17th
+                                2022 and finished on 22nd April 2023</p>
+                            <a href="https://github.com/rafiathallah3/soalkoding" target="_blank"
+                                class="github-link">View on GitHub</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <img src="./public/project/gambarOSR.png" class="card-img-top img-fluid" alt="OSR (Open Source Recorder)">
+                        <img src="./public/project/gambarOSR.png" class="card-img-top img-fluid"
+                            alt="OSR (Open Source Recorder)">
                         <div class="card-body">
                             <h5 class="card-title">OSR (Open Source Recorder)</h5>
-                            <p class="card-text">OSR (Open Source Recorder) is a screen recorder that can have an audio desktop, it can use shortcut such as CTRL+F1 to start or stop recording, this project was made in Electron and Typescript on June 30th 2023</p>
-                            <a href="https://github.com/rafiathallah3/Screen-Recorder" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">OSR (Open Source Recorder) is a screen recorder that can have an audio
+                                desktop, it can use shortcut such as CTRL+F1 to start or stop recording, this project
+                                was made in Electron and Typescript on June 30th 2023</p>
+                            <a href="https://github.com/rafiathallah3/Screen-Recorder" target="_blank"
+                                class="github-link">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -152,8 +224,10 @@
                         <img src="./public/project/gon.png" class="card-img-top img-fluid" alt="Gon Web Framework">
                         <div class="card-body">
                             <h5 class="card-title">Gon Web Framework</h5>
-                            <p class="card-text">Gon is a simple web framework for Golang, this project was made in Golang on October 8th 2023</p>
-                            <a href="https://github.com/rafiathallah3/Gon" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Gon is a simple web framework for Golang, this project was made in
+                                Golang on October 8th 2023</p>
+                            <a href="https://github.com/rafiathallah3/Gon" target="_blank" class="github-link">View on
+                                GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -162,8 +236,11 @@
                         <img src="./public/project/HorizonTalk.png" class="card-img-top img-fluid" alt="Horizon Talk">
                         <div class="card-body">
                             <h5 class="card-title">Horizon Talk</h5>
-                            <p class="card-text">Horizon Talk is a website that communicate between people, using my framework Gon and other technologies such as, Websocket and RTCPeerConnection. This project was made on December 19th 2023</p>
-                            <a href="https://github.com/rafiathallah3/HorizonTalk" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Horizon Talk is a website that communicate between people, using my
+                                framework Gon and other technologies such as, Websocket and RTCPeerConnection. This
+                                project was made on December 19th 2023</p>
+                            <a href="https://github.com/rafiathallah3/HorizonTalk" target="_blank"
+                                class="github-link">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -172,38 +249,52 @@
                         <img src="./public/project/Persona.png" class="card-img-top img-fluid" alt="Persona">
                         <div class="card-body">
                             <h5 class="card-title">Persona</h5>
-                            <p class="card-text">Persona is a website that can chat with AI, this projec was made in Golang using Gin as the Web Framework and Gemini for the AI Chat Model.</p>
-                            <a href="https://github.com/rafiathallah3/persona" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Persona is a website that can chat with AI, this projec was made in
+                                Golang using Gin as the Web Framework and Gemini for the AI Chat Model.</p>
+                            <a href="https://github.com/rafiathallah3/persona" target="_blank" class="github-link">View
+                                on GitHub</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <img src="./public/project/dap.png" class="card-img-top img-fluid" alt="Dap Programming Language">
+                        <img src="./public/project/dap.png" class="card-img-top img-fluid"
+                            alt="Dap Programming Language">
                         <div class="card-body">
                             <h5 class="card-title">Dap Programming Language</h5>
-                            <p class="card-text">Dap is a simple programming language, Inspired by my professor Mr. Jimmy. I wanna be like him one day</p>
-                            <a href="https://github.com/rafiathallah3/dap" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Dap is a simple programming language, Inspired by my professor Mr.
+                                Jimmy. I wanna be like him one day</p>
+                            <a href="https://github.com/rafiathallah3/dap" target="_blank" class="github-link">View on
+                                GitHub</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <img src="./public/project/trading.png" class="card-img-top img-fluid" alt="Trading Application">
+                        <img src="./public/project/trading.png" class="card-img-top img-fluid"
+                            alt="Trading Application">
                         <div class="card-body">
                             <h5 class="card-title">TS PMO (Trading System Performance Monitoring Office)</h5>
-                            <p class="card-text">TS PMO is an application that simulate trading cryptocurrency using Golang as the Programming Language and Wails for the application. This project is also the final project for my Algorithm and Programming II Course</p>
-                            <a href="https://github.com/rafiathallah3/trading" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">TS PMO is an application that simulate trading cryptocurrency using
+                                Golang as the Programming Language and Wails for the application. This project is also
+                                the final project for my Algorithm and Programming II Course</p>
+                            <a href="https://github.com/rafiathallah3/trading" target="_blank" class="github-link">View
+                                on GitHub</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <img src="./public/project/mentalchat.png" class="card-img-top img-fluid" alt="Dap Programming Language">
+                        <img src="./public/project/mentalchat.png" class="card-img-top img-fluid"
+                            alt="Dap Programming Language">
                         <div class="card-body">
                             <h5 class="card-title">Mental AI</h5>
-                            <p class="card-text">Mental AI is a chat bot AI assistant that assist you and helps you regarding your personal problem, This website use Golang as the Programming Language and Gin for the web framework. This project is also the final project for my Algorithm and Programming II Course</p>
-                            <a href="https://github.com/rafiathallah3/mentalAI" target="_blank" class="github-link">View on GitHub</a>
+                            <p class="card-text">Mental AI is a chat bot AI assistant that assist you and helps you
+                                regarding your personal problem, This website use Golang as the Programming Language and
+                                Gin for the web framework. This project is also the final project for my Algorithm and
+                                Programming II Course</p>
+                            <a href="https://github.com/rafiathallah3/mentalAI" target="_blank" class="github-link">View
+                                on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -211,9 +302,9 @@
         </section>
 
         <section id="certifications">
-            <div class="d-flex justify-content-between align-items-center mb-3 batas">
-                <h2>Certifications</h2>
-                <h2 id="berapaSertifikat">(INFINITE)</h2>
+            <div class="section-header">
+                <h2 class="section-title">Certifications</h2>
+                <div class="project-count" id="berapaSertifikat">∞ Infinite</div>
             </div>
             <div class="row">
                 <div class="col-md-4">
@@ -311,9 +402,9 @@
     </div>
 
     <footer class="text-center mt-4">
-        <p>&copy; 2025 Rafi Athallah.</p>
         <ul class="social-media list-inline">
-            <li class="list-inline-item"><a href="https://github.com/rafiathallah3" target="_blank"><i class="bi bi-github"></i> GitHub</a></li>
+            <li class="list-inline-item"><a href="https://github.com/rafiathallah3" target="_blank"><i
+                        class="bi bi-github"></i> GitHub</a></li>
         </ul>
     </footer>
 
@@ -321,5 +412,99 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="./jawa.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ageElement = document.getElementById('age');
+            if (ageElement) {
+                const age = getAge('2006-05-06');
+                ageElement.textContent = age;
+            }
+
+            const berapaProject = document.getElementById("berapaProject");
+            console.log(document.getElementById("projects").childNodes[3].childNodes)
+            berapaProject.textContent = `(${parseInt(document.getElementById("projects").childNodes[3].childNodes.length / 2)})`;
+
+            const berapaSertifikat = document.getElementById("berapaSertifikat")
+            berapaSertifikat.textContent = `(${parseInt(document.getElementById("certifications").childNodes[3].childNodes.length / 2)})`
+
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.card, #about').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Navbar scroll effect
+            const navbar = document.querySelector('.modern-navbar');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 50) {
+                    navbar.style.background = 'rgba(10, 14, 39, 0.95)';
+                    navbar.style.backdropFilter = 'blur(30px) saturate(180%)';
+                    navbar.style.boxShadow = '0 12px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 102, 241, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(10, 14, 39, 0.7)';
+                    navbar.style.backdropFilter = 'blur(24px) saturate(180%)';
+                    navbar.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.3)';
+                }
+
+                lastScroll = currentScroll;
+            });
+
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navbarCollapse = document.querySelector('#navbarNav');
+            const navToggle = document.querySelector('.nav-toggle');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        // Bootstrap's collapse method
+                        if (navbarCollapse.classList.contains('show')) {
+                            navToggle.click();
+                        }
+                    }
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const isClickInsideNav = navbar.contains(event.target);
+                if (!isClickInsideNav && window.innerWidth <= 768) {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navToggle.click();
+                    }
+                }
+            });
+        });
+    </script>
 </body>
+
 </html>
