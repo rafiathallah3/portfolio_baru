@@ -20,7 +20,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
@@ -36,28 +38,6 @@
 </head>
 
 <body>
-    <header>
-        <nav class="modern-navbar navbar-expand-md">
-            <div class="nav-container">
-                <a class="nav-brand" href="#">Rafi Athallah</a>
-                <button class="nav-toggle" type="button" data-toggle="collapse" data-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="nav-menu">
-                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
 
     <!-- Hero Section -->
     <section class="hero-section">
@@ -82,8 +62,10 @@
             <div class="about-wrapper">
                 <img src="./public/fotosaya.jpg" alt="Rafi Athallah" class="profile-pic img-fluid">
                 <h2 class="section-title">About Me</h2>
-                <p id="deskripsi" class="about-text">Hi there! My name is Rafi Athallah, I'm <span id="age"></span> years old and I'm a software engineer
-                    based in Pontianak, Indonesia. I have experience working with HTML, CSS, JavaScript, Typescript, Python,
+                <p id="deskripsi" class="about-text">Hi there! My name is Rafi Athallah, I'm <span id="age"></span>
+                    years old and I'm a software engineer
+                    based in Pontianak, Indonesia. I have experience working with HTML, CSS, JavaScript, Typescript,
+                    Python,
                     C#, and various web frameworks such as React and NextJS. I'm passionate about creating user-friendly
                     applications that provide a great user experience. When I'm not coding, I enjoy playing games!</p>
                 <h3 class="connect-title">Connect with me</h3>
@@ -107,7 +89,8 @@
                         </a>
                     </li>
                     <li class="list-inline-item">
-                        <a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank" class="social-link">
+                        <a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank"
+                            class="social-link">
                             <i class="bi bi-linkedin"></i>
                             <span>LinkedIn</span>
                         </a>
@@ -121,8 +104,8 @@
                 <h2 class="section-title">Projects</h2>
                 <div class="project-count" id="berapaProject">∞ Infinite</div>
             </div>
-            <div class="row">
-                <div class="col-md-4">
+            <div class="projects-grid">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/lemparbola.png" class="card-img-top img-fluid" alt="Lempar Bola">
                         <div class="card-body">
@@ -134,7 +117,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/autoclicker.png" class="card-img-top img-fluid" alt="Auto Clicker">
                         <div class="card-body">
@@ -146,7 +129,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/macro.png" class="card-img-top img-fluid" alt="Macro Recorder">
                         <div class="card-body">
@@ -158,7 +141,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/raport.png" class="card-img-top img-fluid" alt="Grade Report">
                         <div class="card-body">
@@ -169,7 +152,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/otomatismakan.png" class="card-img-top img-fluid"
                             alt="Pet food automation">
@@ -182,7 +165,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/calculator.jpg" class="card-img-top img-fluid" alt="Macro Recorder">
                         <div class="card-body">
@@ -192,7 +175,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/soalkoding.png" class="card-img-top img-fluid" alt="Soalkoding">
                         <div class="card-body">
@@ -205,7 +188,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/gambarOSR.png" class="card-img-top img-fluid"
                             alt="OSR (Open Source Recorder)">
@@ -219,7 +202,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/gon.png" class="card-img-top img-fluid" alt="Gon Web Framework">
                         <div class="card-body">
@@ -231,7 +214,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/HorizonTalk.png" class="card-img-top img-fluid" alt="Horizon Talk">
                         <div class="card-body">
@@ -244,7 +227,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/Persona.png" class="card-img-top img-fluid" alt="Persona">
                         <div class="card-body">
@@ -256,7 +239,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/dap.png" class="card-img-top img-fluid"
                             alt="Dap Programming Language">
@@ -269,7 +252,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/trading.png" class="card-img-top img-fluid"
                             alt="Trading Application">
@@ -283,7 +266,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/project/mentalchat.png" class="card-img-top img-fluid"
                             alt="Dap Programming Language">
@@ -306,93 +289,93 @@
                 <h2 class="section-title">Certifications</h2>
                 <div class="project-count" id="berapaSertifikat">∞ Infinite</div>
             </div>
-            <div class="row">
-                <div class="col-md-4">
+            <div class="certifications-grid">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/csharp.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/dicoding_aws.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/dicoding_backend.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/dicoding_basic.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/Harvard_ComputerScience.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/Harvard_WebProgramming.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/iasc2023_emas.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/iasc2023_peserta.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/javascript.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/JSAlgoritmaFCC.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/JS_Intermediate.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/LPSI2023_informatika.jpg" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/ostn2023_emas.jpg" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/problemsolving.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/python.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/restapi.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/SL_PythonIntermediate.png" class="card-img-top img-fluid">
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="grid-item-wrapper">
                     <div class="card mb-4">
                         <img src="./public/sertifikat/BugBountyTelkom_page-0001.jpg" class="card-img-top img-fluid">
                     </div>
@@ -413,7 +396,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="./jawa.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const ageElement = document.getElementById('age');
             if (ageElement) {
                 const age = getAge('2006-05-06');
@@ -421,11 +404,12 @@
             }
 
             const berapaProject = document.getElementById("berapaProject");
-            console.log(document.getElementById("projects").childNodes[3].childNodes)
-            berapaProject.textContent = `(${parseInt(document.getElementById("projects").childNodes[3].childNodes.length / 2)})`;
+            const projectCount = document.querySelectorAll("#projects .grid-item-wrapper").length;
+            berapaProject.textContent = `(${projectCount})`;
 
             const berapaSertifikat = document.getElementById("berapaSertifikat")
-            berapaSertifikat.textContent = `(${parseInt(document.getElementById("certifications").childNodes[3].childNodes.length / 2)})`
+            const sertifikatCount = document.querySelectorAll("#certifications .grid-item-wrapper").length;
+            berapaSertifikat.textContent = `(${sertifikatCount})`;
 
 
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -446,7 +430,7 @@
                 rootMargin: '0px 0px -50px 0px'
             };
 
-            const observer = new IntersectionObserver(function(entries) {
+            const observer = new IntersectionObserver(function (entries) {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('fade-in-visible');
@@ -462,9 +446,9 @@
             const navbar = document.querySelector('.modern-navbar');
             let lastScroll = 0;
 
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 const currentScroll = window.pageYOffset;
-                
+
                 if (currentScroll > 50) {
                     navbar.style.background = 'rgba(10, 14, 39, 0.95)';
                     navbar.style.backdropFilter = 'blur(30px) saturate(180%)';
@@ -484,7 +468,7 @@
             const navToggle = document.querySelector('.nav-toggle');
 
             navLinks.forEach(link => {
-                link.addEventListener('click', function() {
+                link.addEventListener('click', function () {
                     if (window.innerWidth <= 768) {
                         // Bootstrap's collapse method
                         if (navbarCollapse.classList.contains('show')) {
@@ -495,7 +479,7 @@
             });
 
             // Close menu when clicking outside
-            document.addEventListener('click', function(event) {
+            document.addEventListener('click', function (event) {
                 const isClickInsideNav = navbar.contains(event.target);
                 if (!isClickInsideNav && window.innerWidth <= 768) {
                     if (navbarCollapse.classList.contains('show')) {
