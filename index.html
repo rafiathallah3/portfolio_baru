@@ -4,19 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="3fR9NDhB1pQfL98SyjAlBhF1JE3rAJswMGrv8wsJeiY">
 
     <!-- SEO Meta Tags -->
-    <title>Rafi Athallah | Systems & Software Engineer Portfolio</title>
+    <title>Rafi Athallah — Software Developer</title>
     <meta name="description"
-        content="Professional portfolio of Rafi Athallah. Systems engineer, full-stack developer, game designer, and national gold medalist. Select CLI Terminal or Simple Mode.">
+        content="Portfolio of Rafi Athallah, software developer in Indonesia. Android apps including MoneyPal, Go backend services, desktop tools, and games.">
     <meta name="keywords"
-        content="Rafi Athallah, Software Engineer, Portfolio, Golang, JavaScript, Python, Game Developer, SMK, OSTN Gold Medal, Bug Bounty Telkom">
+        content="Rafi Athallah, Software Developer, Portfolio, MoneyPal, Android, Kotlin, Golang, JavaScript, Python">
     <meta name="author" content="Rafi Athallah">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Rafi Athallah | Software Engineer Portfolio">
+    <meta property="og:title" content="Rafi Athallah — Software Developer">
     <meta property="og:description"
-        content="Systems developer, full-stack backend engineer, and national champion. Explore interactive commands or responsive resume grid.">
+        content="Android apps, Go backend services, desktop utilities, and games built by Rafi Athallah.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rafi3.netlify.app/">
 
@@ -29,62 +30,47 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body data-theme="dark">
-
-    <!-- ==========================================================================
-       SYSTEM LOADING SCREEN
-       ========================================================================== -->
-    <div id="loading-screen" aria-hidden="true">
-        <div class="loader-terminal">
-            <div id="loader-progress-text">SYSTEM LOADING... 0%</div>
-            <div class="loader-progress">
-                <div id="loader-progress-bar" class="loader-progress-bar"></div>
-            </div>
-        </div>
-    </div>
+<body data-theme="dark" class="simple-mode-active">
 
     <!-- ==========================================================================
        SHARED NAVIGATION BAR
        ========================================================================== -->
     <nav class="navbar-custom py-2" id="global-navbar">
         <div class="container d-flex justify-content-between align-items-center">
-            <!-- Logo -->
-            <a href="#" class="brand-text" id="navbar-brand">Rafi Athallah</a>
+            <!-- Brand -->
+            <a href="#home" class="brand-text" id="navbar-brand">Rafi Athallah</a>
 
-            <!-- Simple Mode Section Links (Visible only on Desktop in Simple Mode) -->
-            <div class="d-none d-lg-flex align-items-center gap-3 ms-auto me-4" id="simple-nav-links"
-                style="display: none !important;">
+            <!-- Simple Mode Section Links -->
+            <div class="d-none d-lg-flex align-items-center gap-4 ms-auto me-4" id="simple-nav-links">
                 <a href="#home" class="nav-link-custom">Home</a>
                 <a href="#projects" class="nav-link-custom">Projects</a>
-                <a href="#timeline" class="nav-link-custom">Experience</a>
-                <a href="#certifications" class="nav-link-custom">Certs</a>
-                <a href="#contact" class="nav-link-custom">Contact</a>
+                <a href="moneypal/" class="nav-link-custom">MoneyPal</a>
+                <a href="#certifications" class="nav-link-custom">Certificates</a>
             </div>
 
             <!-- Controls -->
-            <div class="d-flex align-items-center gap-2 gap-sm-3">
-                <!-- CLI Mode Toggle -->
-                <button id="nav-btn-cli" class="nav-mode-btn active-mode" aria-label="Switch to CLI Terminal Mode">
-                    <i class="bi bi-terminal d-inline d-sm-none"></i>
-                    <span class="d-none d-sm-inline">CLI Mode</span>
-                </button>
+            <div class="d-flex align-items-center gap-2">
+                <div class="mode-switch-group" role="group" aria-label="View mode">
+                    <button id="nav-btn-simple" class="nav-mode-btn active-mode" aria-label="Simple Portfolio Mode">
+                        <i class="bi bi-layout-text-window d-inline d-sm-none" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline">Simple</span>
+                    </button>
+                    <button id="nav-btn-cli" class="nav-mode-btn" aria-label="CLI Terminal Mode">
+                        <i class="bi bi-terminal d-inline d-sm-none" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline">CLI</span>
+                    </button>
+                </div>
 
-                <!-- Simple Mode Toggle -->
-                <button id="nav-btn-simple" class="nav-mode-btn" aria-label="Switch to Simple Portfolio Mode">
-                    <i class="bi bi-layout-text-window d-inline d-sm-none"></i>
-                    <span class="d-none d-sm-inline">Simple Mode</span>
-                </button>
-
-                <!-- Sound Toggle -->
-                <button id="sound-toggle-btn" class="nav-toggle-icon-btn" title="Toggle Sound Effects"
-                    aria-label="Toggle sound effects">
+                <!-- Sound Toggle (CLI Mode only) -->
+                <button id="sound-toggle-btn" class="nav-toggle-icon-btn cli-only-control" title="Toggle Terminal Sound"
+                    aria-label="Toggle terminal sound effects">
                     <i id="sound-toggle-icon" class="bi bi-volume-up-fill" aria-hidden="true"></i>
                 </button>
 
                 <!-- Theme Toggle -->
                 <button id="theme-toggle-btn" class="nav-toggle-icon-btn" title="Toggle Color Theme"
                     aria-label="Toggle light and dark mode">
-                    <i id="theme-toggle-icon" class="bi bi-moon-fill" aria-hidden="true"></i>
+                    <i id="theme-toggle-icon" class="bi bi-sun-fill" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -93,11 +79,9 @@
     <!-- ==========================================================================
        CLI TERMINAL MODE CONTAINER
        ========================================================================== -->
-    <div id="cli-view" class="mode-view crt" role="region" aria-label="CLI Terminal Shell">
-        <!-- Matrix Digital Rain Canvas -->
+    <div id="cli-view" class="mode-view d-none-important fade-out" role="region" aria-label="CLI Terminal Shell">
         <canvas id="matrix-canvas"></canvas>
 
-        <!-- Realistic Terminal Shell chassis -->
         <div class="terminal-window my-auto">
             <div class="terminal-header">
                 <div class="terminal-buttons">
@@ -109,17 +93,13 @@
                 <div style="width: 48px;"></div>
             </div>
 
-            <!-- Interactive Terminal Body area -->
             <div class="terminal-body" id="terminal-body">
-                <div id="terminal-body-content">
-                    <!-- Dynamically populated bootup / command logs -->
-                </div>
+                <div id="terminal-body-content"></div>
 
-                <!-- Live input prompt line -->
                 <div class="term-input-line">
                     <span id="cli-prompt-prefix" class="term-prompt">visitor@portfolio:~$</span>
                     <div class="cli-input-wrapper">
-                        <input type="text" id="cli-input-field" class="cli-hidden-input" autocomplete="off" autofocus
+                        <input type="text" id="cli-input-field" class="cli-hidden-input" autocomplete="off"
                             aria-label="Terminal input line">
                         <span id="cli-visible-text" class="cli-visible-text" aria-live="polite"></span>
                         <span class="cli-cursor" aria-hidden="true"></span>
@@ -132,137 +112,119 @@
     <!-- ==========================================================================
        SIMPLE PORTFOLIO MODE CONTAINER
        ========================================================================== -->
-    <main id="simple-view" class="mode-view d-none-important" role="region" aria-label="Simple Portfolio Website">
+    <main id="simple-view" class="mode-view" role="region" aria-label="Portfolio">
         <!-- Interactive Background Particles -->
-        <canvas id="particles-canvas"></canvas>
+        <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
-        <!-- 1. HERO SECTION -->
+        <!-- HERO SECTION -->
         <section class="hero-simple" id="home">
             <div class="container">
-                <div class="row align-items-center py-4">
-                    <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
-                        <h1 class="display-title fw-semibold text-color mb-3">
-                            Trust the <span class="text-gradient">process.</span>
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-8 order-2 order-lg-1 text-center text-lg-start">
+                        <p class="eyebrow-mono mb-3">Software Developer · Indonesia</p>
+                        <h1 class="display-title mb-3">
+                            Building apps, backend tools, and games.
                         </h1>
-                        <p class="subtitle mb-4 max-w-xl">
-                            I'm <strong class="text-color">Rafi Athallah</strong>, a Software Engineer & Game Developer
-                            specializing in lightweight web engines, desktop compilers, smart IoT systems, and
-                            high-performance server architectures.
+                        <p class="subtitle mb-4">
+                            I'm <strong class="text-strong">Rafi Athallah</strong>. I build Android apps like
+                            <a href="moneypal/" class="inline-accent-link">MoneyPal</a>, Go web servers, desktop
+                            utilities, and small Arduino hardware projects.
                         </p>
-                        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-4">
-                            <a href="#projects" class="btn btn-accent">View Projects</a>
-                            <button id="simple-cv-btn" onclick="window.print()" class="btn btn-outline-custom">Download
-                                CV <i class="bi bi-download ms-1"></i></button>
+
+                        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-4">
+                            <a href="#projects" class="btn-solid-primary">View Projects</a>
+                            <a href="public/project/cv.pdf" target="_blank" rel="noopener noreferrer"
+                                class="btn-outline-custom">
+                                Download CV <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                            </a>
                         </div>
 
-                        <!-- Social Links Grid in Hero Section -->
-                        <div class="d-flex justify-content-center justify-content-lg-start gap-3 mt-4" role="region"
+                        <div class="d-flex justify-content-center justify-content-lg-start gap-2 mt-4" role="region"
                             aria-label="Social links">
-                            <a href="https://github.com/rafiathallah3" target="_blank" class="social-icon-box"
-                                title="GitHub Profile">
+                            <a href="https://github.com/rafiathallah3" target="_blank" rel="noopener noreferrer"
+                                class="social-icon-box" title="GitHub">
                                 <i class="bi bi-github" aria-hidden="true"></i>
                             </a>
                             <a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank"
-                                class="social-icon-box" title="LinkedIn Profile">
+                                rel="noopener noreferrer" class="social-icon-box" title="LinkedIn">
                                 <i class="bi bi-linkedin" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.instagram.com/rafi._athallah/" target="_blank" class="social-icon-box"
-                                title="Instagram Profile">
+                            <a href="https://www.instagram.com/rafi._athallah/" target="_blank"
+                                rel="noopener noreferrer" class="social-icon-box" title="Instagram">
                                 <i class="bi bi-instagram" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.youtube.com/@rafiathallah6364/" target="_blank" class="social-icon-box"
-                                title="YouTube Channel">
+                            <a href="https://www.youtube.com/@rafiathallah6364/" target="_blank"
+                                rel="noopener noreferrer" class="social-icon-box" title="YouTube">
                                 <i class="bi bi-youtube" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
-                    <div class="col-lg-5 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
-                        <div class="profile-container">
-                            <div class="profile-img-wrapper mx-auto">
-                                <img src="public/fotosaya.jpg" alt="Rafi Athallah Portrait" loading="eager">
-                            </div>
-                            <div class="hero-glow-blob"></div>
+
+                    <div class="col-lg-4 order-1 order-lg-2 text-center text-lg-end">
+                        <div class="profile-img-wrapper mx-auto me-lg-0">
+                            <img src="public/fotosaya.jpg" alt="Rafi Athallah" loading="eager">
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. PROJECTS SECTION -->
-        <section class="py-5" id="projects">
+        <!-- PROJECTS SECTION -->
+        <section class="editorial-section" id="projects">
             <div class="container">
-                <h2 class="section-title-simple">Projects Studio</h2>
+                <div class="section-header-row">
+                    <div>
+                        <p class="eyebrow-mono mb-1">Selected Work</p>
+                        <h2 class="section-title-simple mb-0">Projects</h2>
+                    </div>
 
-                <!-- Filter Tabs -->
-                <div class="filter-tabs">
-                    <button class="filter-tab-btn active" data-filter="all">All</button>
-                    <button class="filter-tab-btn" data-filter="web">Web</button>
-                    <button class="filter-tab-btn" data-filter="desktop">Desktop</button>
-                    <button class="filter-tab-btn" data-filter="game">Games</button>
-                    <button class="filter-tab-btn" data-filter="iot">IoT & Hardware</button>
+                    <div class="filter-tabs mb-0" role="tablist" aria-label="Filter projects by category">
+                        <button class="filter-tab-btn active" data-filter="all">All</button>
+                        <button class="filter-tab-btn" data-filter="mobile">Mobile</button>
+                        <button class="filter-tab-btn" data-filter="web">Web</button>
+                        <button class="filter-tab-btn" data-filter="desktop">Desktop</button>
+                        <button class="filter-tab-btn" data-filter="game">Games</button>
+                        <button class="filter-tab-btn" data-filter="iot">IoT</button>
+                    </div>
                 </div>
 
-                <!-- Target Dynamic grid -->
                 <div class="row g-4" id="simple-projects-grid">
-                    <!-- Loaded dynamically via jawa.js -->
+                    <!-- Rendered via jawa.js -->
                 </div>
             </div>
         </section>
 
-        <!-- 5. TIMELINE SECTION (EXPERIENCE & EDUCATION) -->
-        <!--
-        <section class="py-5" id="timeline">
+        <!-- CERTIFICATIONS SECTION -->
+        <section class="editorial-section" id="certifications">
             <div class="container">
-                <div class="row g-5">
-                    <div class="col-lg-6">
-                        <h2 class="section-title-simple">Work & Achievement</h2>
-                        <div class="timeline" id="simple-experience-timeline">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <h2 class="section-title-simple">Education</h2>
-                        <div class="timeline" id="simple-education-timeline">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        -->
+                <p class="eyebrow-mono mb-1">Credentials</p>
+                <h2 class="section-title-simple mb-4">Certificates &amp; Awards</h2>
 
-        <!-- 6. CERTIFICATIONS LISTING -->
-        <section class="py-5" id="certifications">
-            <div class="container">
-                <h2 class="section-title-simple">Certifications</h2>
-                <div class="row g-3" id="simple-certs-list">
-                    <!-- Loaded dynamically via jawa.js -->
+                <div class="cert-list" id="simple-certs-list">
+                    <!-- Rendered via jawa.js -->
                 </div>
             </div>
         </section>
 
-        <!-- 8. FOOTER SECTION -->
-        <footer class="py-5 mt-5 border-secondary-subtle text-center">
-            <div class="container">
-                <h4 class="brand-text mb-3" style="font-size: 2.2rem;">Rafi Athallah</h4>
-                <p class="text-muted small mb-4">Crafting digital experiences and building the eternal.</p>
+        <!-- FOOTER SECTION -->
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="brand-text" style="font-size: 1.4rem;">Rafi Athallah</span>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <span class="text-muted small">Indonesia</span>
+                </div>
 
-                <!-- Social Links Grid -->
-                <div class="d-flex justify-content-center gap-3 mb-4" role="region" aria-label="Social links">
-                    <a href="https://github.com/rafiathallah3" target="_blank" class="social-icon-box"
-                        title="GitHub Profile">
-                        <i class="bi bi-github" aria-hidden="true"></i>
-                    </a>
+                <div class="d-flex flex-wrap justify-content-center gap-3 footer-links">
+                    <a href="moneypal/">MoneyPal</a>
+                    <a href="public/project/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+                    <a href="https://github.com/rafiathallah3" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/rafi-athallah-14b16a229/" target="_blank"
-                        class="social-icon-box" title="LinkedIn Profile">
-                        <i class="bi bi-linkedin" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.instagram.com/rafi._athallah/" target="_blank" class="social-icon-box"
-                        title="Instagram Profile">
-                        <i class="bi bi-instagram" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@rafiathallah6364/" target="_blank" class="social-icon-box"
-                        title="YouTube Channel">
-                        <i class="bi bi-youtube" aria-hidden="true"></i>
-                    </a>
+                        rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com/rafi._athallah/" target="_blank"
+                        rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.youtube.com/@rafiathallah6364/" target="_blank"
+                        rel="noopener noreferrer">YouTube</a>
                 </div>
             </div>
         </footer>
@@ -272,10 +234,10 @@
        CERTIFICATE LIGHTBOX MODAL
        ========================================================================== -->
     <div id="cert-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-        <span class="lightbox-close" aria-label="Close lightbox">&times;</span>
+        <button type="button" class="lightbox-close" aria-label="Close lightbox">&times;</button>
         <div class="lightbox-content-wrapper">
-            <img id="lightbox-img" src="" alt="Certificate View">
-            <h3 id="lightbox-caption" class="lightbox-caption">Certificate View</h3>
+            <img id="lightbox-img" src="" alt="Certificate preview">
+            <h3 id="lightbox-caption" class="lightbox-caption">Certificate</h3>
         </div>
     </div>
 

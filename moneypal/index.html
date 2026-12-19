@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="3fR9NDhB1pQfL98SyjAlBhF1JE3rAJswMGrv8wsJeiY">
+
+    <title>MoneyPal — Android Expense Tracker | Rafi Athallah</title>
+    <meta name="description"
+        content="MoneyPal is a native Android personal finance and expense tracker built with Kotlin, Jetpack Compose, and Room SQLite. Available on Google Play.">
+    <meta name="keywords"
+        content="MoneyPal, Android Expense Tracker, Budget App, Kotlin, Jetpack Compose, Rafi Athallah, Google Play">
+    <meta name="author" content="Rafi Athallah">
+    <link rel="canonical" href="https://rafi3.netlify.app/moneypal/">
+    <link rel="icon" type="image/png" href="../public/project/moneypal.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MoneyPal — Android Expense Tracker">
+    <meta property="og:description"
+        content="Native Android personal finance app with charts, monthly budgets, built-in calculator, recurring transactions, 8 languages, and optional Google Drive backup.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rafi3.netlify.app/moneypal/">
+    <meta property="og:image" content="https://rafi3.netlify.app/public/project/moneypal.png">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MoneyPal",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "FinanceApplication",
+      "softwareVersion": "2.0.1",
+      "url": "https://rafi3.netlify.app/moneypal/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal",
+      "image": "https://rafi3.netlify.app/public/project/moneypal.png",
+      "description": "Native Android expense tracker built with Kotlin, Jetpack Compose, and Room SQLite. Includes charts, monthly budgets, built-in calculator, recurring transactions, 8 languages, CSV export, and optional Google Drive backup.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Rafi Athallah",
+        "url": "https://rafi3.netlify.app/"
+      }
+    }
+    </script>
+
+    <!-- Bootstrap 5 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .mp-page {
+            padding-top: 64px;
+        }
+
+        .mp-shell {
+            max-width: 960px;
+        }
+
+        .mp-header {
+            padding: 4rem 0 3.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mp-app-icon {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .mp-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 3.6rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .mp-lead {
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 640px;
+        }
+
+        .mp-band {
+            padding: 3.25rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mp-band-heading {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .mp-group-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding-bottom: 0.6rem;
+            margin-bottom: 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mp-feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mp-feature-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mp-feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .mp-feature-name {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0 0 0.25rem;
+        }
+
+        .mp-feature-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .mp-spec-table {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            background: var(--surface-color);
+            overflow: hidden;
+        }
+
+        .mp-spec-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            align-items: baseline;
+        }
+
+        .mp-spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .mp-spec-key {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .mp-spec-val {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .mp-spec-val code {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+        }
+
+        @media (max-width: 640px) {
+            .mp-header {
+                padding: 2.75rem 0 2.5rem;
+            }
+
+            .mp-spec-row {
+                grid-template-columns: 1fr;
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <!-- Shared Navigation Bar -->
+    <nav class="navbar-custom py-2">
+        <div class="container mp-shell d-flex justify-content-between align-items-center">
+            <a href="../" class="brand-text d-inline-flex align-items-center gap-2">
+                <i class="bi bi-arrow-left fs-6" aria-hidden="true"></i>
+                <span>Rafi Athallah</span>
+            </a>
+
+            <div class="d-none d-md-flex align-items-center gap-4">
+                <a href="#features" class="nav-link-custom">Features</a>
+                <a href="#specs" class="nav-link-custom">Specs</a>
+                <a href="privacy-policy.html" class="nav-link-custom">Privacy</a>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal" target="_blank"
+                    rel="noopener noreferrer" class="btn-outline-custom py-1 px-3 d-none d-sm-inline-flex"
+                    style="font-size: 0.82rem;">
+                    <i class="bi bi-google-play" aria-hidden="true"></i> Play Store
+                </a>
+                <button id="theme-toggle-btn" class="nav-toggle-icon-btn" title="Toggle Color Theme"
+                    aria-label="Toggle light and dark mode">
+                    <i id="theme-toggle-icon" class="bi bi-sun-fill" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mp-page">
+        <!-- App Header -->
+        <header class="mp-header">
+            <div class="container mp-shell">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img src="../public/project/moneypal.png" alt="MoneyPal app icon" class="mp-app-icon">
+                    <div>
+                        <p class="eyebrow-mono mb-1">Android App · v2.0.1 · Free</p>
+                        <h1 class="mp-title">MoneyPal</h1>
+                    </div>
+                </div>
+
+                <p class="mp-lead mb-4">
+                    A native Android expense tracker built with Kotlin, Jetpack Compose, and Room SQLite.
+                    Record daily income and expenses, set monthly budgets, and keep your data offline on your
+                    phone with optional Google Drive backup.
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a href="https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal" target="_blank"
+                        rel="noopener noreferrer" class="btn-solid-primary">
+                        <i class="bi bi-google-play" aria-hidden="true"></i>
+                        <span>Get it on Google Play</span>
+                    </a>
+                    <a href="privacy-policy.html" class="btn-outline-custom">
+                        Privacy Policy
+                    </a>
+                    <a href="../#projects" class="btn-outline-custom">
+                        All Projects
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Grouped Editorial Feature List -->
+        <section class="mp-band" id="features">
+            <div class="container mp-shell">
+                <p class="eyebrow-mono mb-1">Capabilities</p>
+                <h2 class="mp-band-heading">What it does</h2>
+
+                <div class="row g-4 g-lg-5">
+                    <div class="col-md-6">
+                        <h3 class="mp-group-label">Tracking &amp; Budgets</h3>
+                        <ul class="mp-feature-list">
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Records by Day, Month, or Year</h4>
+                                <p class="mp-feature-desc">
+                                    Switch between daily logs, monthly rollups, and yearly totals across four core tabs.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Charts &amp; Balance Calendar</h4>
+                                <p class="mp-feature-desc">
+                                    Inspect spending with category donut charts, trend charts, and a calendar showing
+                                    daily net balance.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Monthly Budgets &amp; Custom Categories</h4>
+                                <p class="mp-feature-desc">
+                                    Set default or per-month spending limits and organize entries with built-in or
+                                    custom emoji and color categories.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Built-in 4-Operation Calculator</h4>
+                                <p class="mp-feature-desc">
+                                    Use the 10-digit calculator keypad directly inside transaction entry and budget
+                                    editors without leaving the screen.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Recurring Transactions</h4>
+                                <p class="mp-feature-desc">
+                                    Generate routine bills, subscriptions, and income automatically on a daily, weekly,
+                                    monthly, or yearly schedule.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h3 class="mp-group-label">Storage, Privacy &amp; Everyday Use</h3>
+                        <ul class="mp-feature-list">
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Local SQLite + Google Drive Sync</h4>
+                                <p class="mp-feature-desc">
+                                    All records stay offline in Room SQLite. Export or restore MoneyPal v1-compatible
+                                    JSON backups locally, or sync privately to your Google Drive
+                                    <code>appDataFolder</code>.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">CSV Export</h4>
+                                <p class="mp-feature-desc">
+                                    Export transactions for any date range to CSV with a summary footer for
+                                    spreadsheets.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Receipt Photo Attachments</h4>
+                                <p class="mp-feature-desc">
+                                    Take or attach receipt photos to transactions. Images remain stored privately on
+                                    your device.
+                                </p>
+                            </li>
+                            <li class="mp-feature-item">
+                                <h4 class="mp-feature-name">Home Screen Widget, PIN Lock &amp; Reminders</h4>
+                                <p class="mp-feature-desc">
+                                    Includes a 3x1 daily summary home screen widget, optional 4-digit PIN lock,
+                                    customizable daily reminder alerts, and Material 3 light or dark themes.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specs & Languages Table -->
+        <section class="mp-band" id="specs">
+            <div class="container mp-shell">
+                <p class="eyebrow-mono mb-1">Technical Info</p>
+                <h2 class="mp-band-heading">Specs &amp; Languages</h2>
+
+                <div class="mp-spec-table">
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Package ID</div>
+                        <div class="mp-spec-val"><code>com.anonymous.MoneyPal</code></div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Version</div>
+                        <div class="mp-spec-val">2.0.1</div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Android</div>
+                        <div class="mp-spec-val">Android 8.0+ (API 26 to 36)</div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Languages (8)</div>
+                        <div class="mp-spec-val">
+                            English, Indonesian, Japanese, Chinese, Tagalog, Burmese, Javanese, Sundanese
+                            (instant switching, no restart)
+                        </div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Tech Stack</div>
+                        <div class="mp-spec-val">
+                            Kotlin, Jetpack Compose, Material 3, Room (SQLite), DataStore Preferences, OkHttp,
+                            Kotlinx Serialization, Google Drive REST v3, AppWidget
+                        </div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Developer</div>
+                        <div class="mp-spec-val">Rafi Athallah</div>
+                    </div>
+                    <div class="mp-spec-row">
+                        <div class="mp-spec-key">Links</div>
+                        <div class="mp-spec-val d-flex flex-wrap gap-3">
+                            <a href="https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal"
+                                target="_blank" rel="noopener noreferrer" class="inline-accent-link">Google Play</a>
+                            <a href="privacy-policy.html" class="inline-accent-link">Privacy Policy</a>
+                            <a href="../app-ads.txt" class="inline-accent-link">app-ads.txt</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container mp-shell d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                <span class="text-muted small">MoneyPal by Rafi Athallah</span>
+                <div class="d-flex flex-wrap gap-3 footer-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.anonymous.MoneyPal" target="_blank"
+                        rel="noopener noreferrer">Google Play</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="../app-ads.txt">app-ads.txt</a>
+                    <a href="../">Portfolio</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const THEME_KEY = 'portfolio_theme_pref';
+            const btn = document.getElementById('theme-toggle-btn');
+            const icon = document.getElementById('theme-toggle-icon');
+
+            function applyTheme(theme) {
+                document.body.setAttribute('data-theme', theme);
+                localStorage.setItem(THEME_KEY, theme);
+                if (icon) {
+                    icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+                }
+            }
+
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
