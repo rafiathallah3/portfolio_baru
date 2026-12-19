@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="640" height="370" role="img" aria-label="CPTrack competitive programming platform">
+  <rect width="640" height="370" fill="#111317"/>
+  <rect x="24" y="22" width="592" height="326" rx="8" fill="#15171b" stroke="#262930" stroke-width="1"/>
+  <line x1="24" y1="54" x2="616" y2="54" stroke="#262930" stroke-width="1"/>
+
+  <text x="42" y="42" fill="#f2f3f5" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600">CPTrack</text>
+  <text x="104" y="42" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">/ contests / shortest-path</text>
+  <rect x="524" y="30" width="76" height="17" rx="4" fill="#14291d" stroke="#22c55e" stroke-width="1"/>
+  <text x="562" y="42" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">ACCEPTED</text>
+
+  <!-- Left panel: Progress & Heatmap -->
+  <line x1="274" y1="54" x2="274" y2="348" stroke="#262930" stroke-width="1"/>
+  <text x="42" y="80" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">CONTEST PROGRESS</text>
+
+  <rect x="42" y="94" width="212" height="58" rx="6" fill="#1c1f25" stroke="#262930" stroke-width="1"/>
+  <text x="56" y="116" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SOLVED PROBLEMS</text>
+  <text x="56" y="140" fill="#f2f3f5" font-family="Inter, -apple-system, sans-serif" font-size="20" font-weight="600">148</text>
+  <text x="106" y="140" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">+12 this week</text>
+
+  <text x="42" y="180" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">ACTIVITY GRID</text>
+  <!-- Flat heatmap squares -->
+  <g transform="translate(42,194)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="22" y="0" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="44" y="0" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="66" y="0" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="88" y="0" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="110" y="0" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="132" y="0" width="16" height="16" rx="3" fill="#60a5fa"/>
+    <rect x="154" y="0" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="176" y="0" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="198" y="0" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+
+    <rect x="0" y="22" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="22" y="22" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="44" y="22" width="16" height="16" rx="3" fill="#60a5fa"/>
+    <rect x="66" y="22" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="88" y="22" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="110" y="22" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="132" y="22" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="154" y="22" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="176" y="22" width="16" height="16" rx="3" fill="#60a5fa"/>
+    <rect x="198" y="22" width="16" height="16" rx="3" fill="#3b82f6"/>
+
+    <rect x="0" y="44" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="22" y="44" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="44" y="44" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="66" y="44" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="88" y="44" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="110" y="44" width="16" height="16" rx="3" fill="#1c1f25" stroke="#262930"/>
+    <rect x="132" y="44" width="16" height="16" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <rect x="154" y="44" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="176" y="44" width="16" height="16" rx="3" fill="#3b82f6"/>
+    <rect x="198" y="44" width="16" height="16" rx="3" fill="#60a5fa"/>
+  </g>
+
+  <text x="42" y="294" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">LANGUAGES</text>
+  <rect x="42" y="306" width="44" height="22" rx="4" fill="#1c1f25" stroke="#262930"/>
+  <text x="64" y="321" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">C++</text>
+  <rect x="92" y="306" width="42" height="22" rx="4" fill="#1c1f25" stroke="#262930"/>
+  <text x="113" y="321" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Py</text>
+  <rect x="140" y="306" width="52" height="22" rx="4" fill="#1c1f25" stroke="#262930"/>
+  <text x="166" y="321" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Java</text>
+  <rect x="198" y="306" width="56" height="22" rx="4" fill="#1c1f25" stroke="#262930"/>
+  <text x="226" y="321" text-anchor="middle" fill="#d1d5db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Node</text>
+
+  <!-- Right panel: Monaco IDE -->
+  <text x="296" y="80" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">solution.cpp · MONACO + PISTON</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    <text x="296" y="108" fill="#60a5fa">#include</text><text x="360" y="108" fill="#9ca3af">&lt;bits/stdc++.h&gt;</text>
+    <text x="296" y="132" fill="#60a5fa">using namespace</text><text x="410" y="132" fill="#f2f3f5">std;</text>
+    <text x="296" y="164" fill="#60a5fa">int</text><text x="326" y="164" fill="#f2f3f5">main() {</text>
+    <text x="314" y="188" fill="#d1d5db">priority_queue&lt;pii&gt; pq;</text>
+    <text x="314" y="212" fill="#d1d5db">dist[1] = 0; pq.push({0, 1});</text>
+    <text x="314" y="236" fill="#60a5fa">while</text><text x="356" y="236" fill="#d1d5db">(!pq.empty()) relax();</text>
+    <text x="296" y="260" fill="#f2f3f5">}</text>
+  </g>
+
+  <!-- Console bar -->
+  <rect x="296" y="286" width="300" height="44" rx="6" fill="#111317" stroke="#262930" stroke-width="1"/>
+  <text x="310" y="306" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">PASS 12/12 test cases</text>
+  <text x="310" y="322" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Runtime: 42 ms · Memory: 4.8 MB</text>
+</svg>

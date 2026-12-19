@@ -29,11 +29,167 @@ const PROJECTS = [
     imageClass: "project-img-moneypal"
   },
   {
+    id: "deeptrace",
+    title: "DeepTrace",
+    description: "Collaborative algorithm visualizer and study lab built for STACK 2026. Runs DAP pseudocode in a Go-to-WebAssembly worker, traces heap and call stack states with React Flow, and syncs rooms over Yjs CRDTs.",
+    tech: ["Next.js", "Go WASM", "React Flow", "Yjs"],
+    category: "web",
+    link: "https://github.com/rafiathallah3/DeepTrace",
+    linkText: "GitHub",
+    image: "public/project/deeptrace.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "lunarmission",
+    title: "Lunar Mission",
+    description: "2.5D cooperative lunar sample return simulation built for NASA Space Apps Challenge 2026, combining hangar assembly logistics, orbital maintenance, and Artemis mission trade-offs on HTML5 Canvas.",
+    tech: ["JavaScript", "HTML5 Canvas", "Co-op Sim"],
+    category: "game",
+    link: "https://github.com/rafiathallah3/NASA-Hackathon-2026",
+    linkText: "GitHub",
+    image: "public/project/lunar-mission.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "rpsshowdown",
+    title: "Roshambo: Duels!",
+    description: "Pixel-art rock-paper-scissors duel game built in Godot 4.7 for the Arkavidia 2026 Game Jam.",
+    tech: ["Godot 4.7", "GDScript", "Pixel Art"],
+    category: "game",
+    link: "https://github.com/rafiathallah3/RPS-Showdown",
+    linkText: "GitHub",
+    image: "public/project/rps-showdown.png",
+    imageClass: "project-img-rps"
+  },
+  {
+    id: "reversepoppy",
+    title: "Reverse Poppy",
+    description: "Action-puzzle game created in Godot for GameJam 2026 under the 'Reverse' theme, featuring custom pixel-art scenes and boss encounters.",
+    tech: ["Godot", "GDScript", "Pixel Art"],
+    category: "game",
+    link: "https://github.com/rafiathallah3/Reverse-Poppy",
+    linkText: "GitHub",
+    image: "public/project/reverse-poppy.png",
+    imageClass: "project-img-pixel"
+  },
+  {
+    id: "twibbonautomation",
+    title: "Twibbon Automation",
+    description: "Web toolset for compositing transparent PNG twibbon frames with live positioning and generating realistic Instagram post, story, and profile mockups.",
+    tech: ["Next.js", "TypeScript", "Playwright", "html2canvas"],
+    category: "web",
+    liveLink: "https://twibbon-automation.vercel.app",
+    liveLinkText: "Live Site",
+    link: "https://github.com/rafiathallah3/Twibbon-Automation",
+    linkText: "GitHub",
+    image: "public/project/twibbon-automation.png"
+  },
+  {
+    id: "fixyourgrammar",
+    title: "Fix Your Grammar",
+    description: "Desktop Electron utility that checks and rewrites highlighted text on the fly using Google Gemini inside a floating quick-fix popup.",
+    tech: ["Electron", "TypeScript", "Gemini AI"],
+    category: "desktop",
+    link: "https://github.com/rafiathallah3/Fix-Your-Grammar",
+    linkText: "GitHub",
+    image: "public/project/fix-your-grammar.png"
+  },
+  {
+    id: "infinityautoclicker",
+    title: "Infinity Autoclicker",
+    description: "System-wide desktop autoclicker built with Tauri v2 and Rust, supporting 1–100 CPS rates, left/right/middle buttons, and global toggle hotkeys.",
+    tech: ["Tauri v2", "Rust", "TypeScript"],
+    category: "desktop",
+    link: "https://github.com/rafiathallah3/Infinity-Autoclicker",
+    linkText: "GitHub",
+    image: "public/project/infinity-autoclicker.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "cptrack",
+    title: "CPTrack",
+    description: "Competitive programming web platform with a Monaco code editor, multi-language execution via Piston API, contest tracking, and progress dashboards.",
+    tech: ["Next.js", "TypeScript", "Monaco", "Supabase"],
+    category: "web",
+    link: "https://github.com/rafiathallah3/CPTrack",
+    linkText: "GitHub",
+    image: "public/project/cptrack.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "cpbase",
+    title: "CP-Base",
+    description: "Cross-browser Manifest V3 extension for Chrome and Firefox that automatically pushes accepted Codeforces and TLX Toki solutions to GitHub via PAT.",
+    tech: ["TypeScript", "WXT", "Manifest V3"],
+    category: "tools",
+    link: "https://github.com/rafiathallah3/CP-Base",
+    linkText: "GitHub",
+    image: "public/project/cp-base.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "kangsensor",
+    title: "KangSensor",
+    description: "Command-line Data Leakage Prevention tool in Python that scans project files for exposed credentials and sensitive data using Rich terminal reports.",
+    tech: ["Python", "CLI", "Rich", "DLP"],
+    category: "tools",
+    link: "https://github.com/rafiathallah3/KangSensor",
+    linkText: "GitHub",
+    image: "public/project/kangsensor.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "kursigenerator",
+    title: "Kursi Generator",
+    description: "Lab seating assignment generator and realtime praktikum journal leaderboard built with Next.js, table parsing, and Server-Sent Events.",
+    tech: ["Next.js", "TypeScript", "SSE"],
+    category: "web",
+    liveLink: "https://generator-kursi.vercel.app",
+    liveLinkText: "Live Site",
+    link: "https://github.com/rafiathallah3/kursi-generator",
+    linkText: "GitHub",
+    image: "public/project/kursi-generator.png"
+  },
+  {
+    id: "recordflow",
+    title: "RecordFlow",
+    description: "Native macro recorder written in Rust for capturing and replaying keyboard and mouse input sequences.",
+    tech: ["Rust", "CLI", "Automation"],
+    category: "tools",
+    link: "https://github.com/rafiathallah3/RecordFlow",
+    linkText: "GitHub",
+    image: "public/project/recordflow.svg",
+    imageClass: "project-img-svg"
+  },
+  {
+    id: "dsvisualizer",
+    title: "Data Structure Visualizer",
+    description: "Interactive browser visualizer demonstrating Stack, Queue, Linked List, and Binary Search Tree operations step by step.",
+    tech: ["HTML5", "JavaScript", "Algorithms"],
+    category: "web",
+    link: "https://github.com/rafiathallah3/DataStructureFinalProject",
+    linkText: "GitHub",
+    image: "public/project/ds-visualizer.png"
+  },
+  {
+    id: "vscodedap",
+    title: "DAP Pseudocode (VS Code)",
+    description: "Visual Studio Code and Antigravity extension adding TextMate syntax highlighting, language rules, and snippets for .dap pseudocode files.",
+    tech: ["VS Code", "TextMate Grammar", "DAP"],
+    category: "tools",
+    link: "https://github.com/rafiathallah3/vscode-dap",
+    linkText: "GitHub",
+    image: "public/project/vscode-dap.svg",
+    imageClass: "project-img-svg"
+  },
+  {
     id: "soalkoding",
     title: "Soalkoding",
     description: "Practice coding skills by solving interactive programming challenges directly in the web platform.",
-    tech: ["Next.js", "MongoDB", "TailwindCSS"],
+    tech: ["Next.js", "TypeScript", "MongoDB", "TailwindCSS"],
     category: "web",
+    liveLink: "https://soalkoding.vercel.app",
+    liveLinkText: "Live Site",
     link: "https://github.com/rafiathallah3/soalkoding",
     linkText: "GitHub",
     image: "public/project/soalkoding.png"
@@ -41,7 +197,7 @@ const PROJECTS = [
   {
     id: "horizontalk",
     title: "Horizon Talk",
-    description: "Real-time communication chat and messaging application using high-performance WebSocket & WebRTC protocols.",
+    description: "Real-time communication chat and messaging application using WebSocket & WebRTC protocols built on top of the Gon framework.",
     tech: ["Golang", "WebSocket", "WebRTC"],
     category: "web",
     link: "https://github.com/rafiathallah3/HorizonTalk",
@@ -51,7 +207,7 @@ const PROJECTS = [
   {
     id: "persona",
     title: "Persona",
-    description: "Custom intelligent chatbot and conversational assistant powered by Google's Gemini generative AI engine.",
+    description: "Custom conversational chatbot assistant powered by Google's Gemini API.",
     tech: ["Golang", "Gin", "Gemini AI"],
     category: "web",
     link: "https://github.com/rafiathallah3/persona",
@@ -71,7 +227,7 @@ const PROJECTS = [
   {
     id: "tspmo",
     title: "TS PMO",
-    description: "A lightweight desktop cryptocurrency trading simulator for tracking markets and practicing trading strategies.",
+    description: "Lightweight desktop cryptocurrency trading simulator for tracking markets and practicing trading strategies.",
     tech: ["Golang", "Wails", "Svelte"],
     category: "desktop",
     link: "https://github.com/rafiathallah3/trading",
@@ -91,7 +247,7 @@ const PROJECTS = [
   {
     id: "gon",
     title: "Gon Web Framework",
-    description: "A lightweight, highly performant HTTP web server micro-framework built from scratch in Go.",
+    description: "Lightweight HTTP web server micro-framework built from scratch in Go.",
     tech: ["Golang", "HTTP Engine"],
     category: "web",
     link: "https://github.com/rafiathallah3/Gon",
@@ -101,9 +257,11 @@ const PROJECTS = [
   {
     id: "dap",
     title: "Dap Programming Language",
-    description: "A simple interpreted programming language with customized parsing, lexing, and evaluation logic.",
-    tech: ["Python", "Interpreter"],
-    category: "other",
+    description: "Academic pseudocode language implemented in Go with a tree-walking interpreter, bytecode compiler, VM, and interactive REPL.",
+    tech: ["Go", "Bytecode VM", "Interpreter"],
+    category: "tools",
+    liveLink: "https://rafiathallah3.github.io/dap/",
+    liveLinkText: "Docs",
     link: "https://github.com/rafiathallah3/dap",
     linkText: "GitHub",
     image: "public/project/dap.png"
@@ -111,7 +269,7 @@ const PROJECTS = [
   {
     id: "laserblits",
     title: "Laser Blits",
-    description: "A fast-paced retro-inspired arcade shooter mobile game built with touch controls and custom assets.",
+    description: "Fast-paced retro-inspired arcade shooter mobile game built with touch controls and custom assets.",
     tech: ["Unity", "C#", "Android"],
     category: "game",
     link: "public/project/LaserBlits.apk",
@@ -121,7 +279,7 @@ const PROJECTS = [
   {
     id: "lemparbola",
     title: "Lempar Bola",
-    description: "Physics-based mobile sports game challenge, recreating the popular mechanics of 'Balls?' by Dani.",
+    description: "Physics-based mobile sports game challenge, recreating the mechanics of 'Balls?' by Dani.",
     tech: ["Unity", "C#", "Physics"],
     category: "game",
     link: "public/project/Bolav3.apk",
@@ -153,7 +311,7 @@ const PROJECTS = [
     title: "Auto Clicker",
     description: "Desktop script tool that automates cursor movements and clicks with customized delay settings.",
     tech: ["Python", "PyAutoGUI"],
-    category: "other",
+    category: "tools",
     link: "https://github.com/rafiathallah3/Membuat-Auto-clicker",
     linkText: "GitHub",
     image: "public/project/autoclicker.png"
@@ -163,7 +321,7 @@ const PROJECTS = [
     title: "Macro Recorder",
     description: "Automates human-like inputs by recording mouse coordinates and keyboard keystrokes to replay them later.",
     tech: ["Python", "Pynput"],
-    category: "other",
+    category: "tools",
     link: "https://github.com/rafiathallah3/Membuat-Macro-Recorder",
     linkText: "GitHub",
     image: "public/project/macro.png"
@@ -181,7 +339,7 @@ const PROJECTS = [
   {
     id: "brochess",
     title: "Bro Chess",
-    description: "An online interactive browser chessboard app to play, trace logs, and practice chess patterns.",
+    description: "Interactive browser chessboard app to play, trace move logs, and practice chess patterns.",
     tech: ["HTML5", "JavaScript", "CSS Grid"],
     category: "web",
     link: "#",
@@ -263,11 +421,11 @@ const EDUCATION = [
 ];
 
 const SKILLS = {
-  frontend: ["HTML5 / CSS3", "Bootstrap 5", "JavaScript (ES6+)", "React.js", "Next.js"],
-  backend: ["Golang", "Node.js", "Gin", "WebSockets", "WebRTC", "RESTful APIs", "MongoDB"],
-  devops: ["AWS Cloud", "Linux System Admin", "Docker Engine", "CI/CD Actions"],
-  languages: ["Go (Golang)", "JavaScript / TypeScript", "Python", "C#", "C++ (Arduino)", "SQL"],
-  tools: ["Git & GitHub", "Unity Engine", "Wails Desktop SDK", "Electron SDK", "Arduino IDE"]
+  frontend: ["HTML5 / CSS3", "TailwindCSS", "TypeScript", "React.js", "Next.js", "Jetpack Compose"],
+  backend: ["Golang", "Node.js", "Gin", "FastAPI", "WebSockets", "WebRTC", "Supabase", "MongoDB", "SQLite"],
+  devops: ["AWS Cloud", "Linux System Admin", "Docker", "GitHub Actions", "WebAssembly"],
+  languages: ["Go", "TypeScript / JavaScript", "Kotlin", "Rust", "Python", "GDScript", "C#", "C++ (Arduino)", "SQL"],
+  tools: ["Git & GitHub", "Godot 4", "Unity", "Tauri v2", "Electron", "Wails", "WXT", "Arduino IDE"]
 };
 
 // ==========================================================================
@@ -618,7 +776,7 @@ PROJECTS.forEach(p => {
   };
   virtualFS[`~/projects/${p.id}/source.url`] = {
     type: "file",
-    content: `${p.pageLink ? `App Page: https://rafi3.netlify.app/${p.pageLink}\n` : ''}Link (${p.linkText}): ${p.link}\nAccess URL directly in Simple Mode or type 'cd ..' to go back.`
+    content: `${p.pageLink ? `App Page: https://rafi3.netlify.app/${p.pageLink}\n` : ''}${p.liveLink ? `${p.liveLinkText || 'Live Site'}: ${p.liveLink}\n` : ''}Link (${p.linkText}): ${p.link}\nAccess URL directly in Simple Mode or type 'cd ..' to go back.`
   };
 });
 
@@ -918,10 +1076,11 @@ function executeCd(target) {
       if (checkPath.startsWith("~/projects/") && virtualFS[checkPath].projectData) {
         const p = virtualFS[checkPath].projectData;
         const pageLine = p.pageLink ? `\nApp Page    : <a href="${p.pageLink}" class="text-success">${p.pageLinkText || 'Open App Page'}</a>` : '';
+        const liveLine = p.liveLink ? `\nLive Link   : <a href="${p.liveLink}" target="_blank" rel="noopener noreferrer" class="text-success">${p.liveLinkText || 'Live Site'}</a>` : '';
         appendTerminalOutput(`\nPROJECT PROFILE: ${p.title}
 =======================================
 Description : ${p.description}
-Technologies: ${p.tech.join(", ")}${pageLine}
+Technologies: ${p.tech.join(", ")}${pageLine}${liveLine}
 Source Link : <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-success">${p.linkText}</a>`, true);
       }
     } else {
@@ -1134,12 +1293,18 @@ or click the 'Simple Mode' nav bar switch to run visual elements.`, delay: 1050
 // 5. SIMPLE PORTFOLIO VIEW GENERATOR
 // ==========================================================================
 
+const PROJECTS_INITIAL_VISIBLE = 12;
+let activeProjectFilter = 'all';
+let showAllProjects = false;
+
 function renderSimplePortfolio() {
   // Render Projects Grid
   const projectsGrid = document.getElementById('simple-projects-grid');
   if (projectsGrid) {
-    projectsGrid.innerHTML = PROJECTS.map(p => `
-      <div class="col-md-6 col-lg-4 project-card-item" data-category="${p.category}">
+    projectsGrid.innerHTML = PROJECTS.map((p, idx) => {
+      const hasPrimaryLink = Boolean(p.pageLink || p.liveLink);
+      return `
+      <div class="col-md-6 col-lg-4 project-card-item" data-category="${p.category}" data-index="${idx}">
         <div class="project-card-simple">
           <div class="project-img-wrapper-simple${p.imageClass ? ' ' + p.imageClass : ''}">
             <img src="${p.image}" alt="${p.title}" loading="lazy">
@@ -1152,12 +1317,15 @@ function renderSimplePortfolio() {
             </div>
             <div class="project-links-simple mt-auto">
               ${p.pageLink ? `<a href="${p.pageLink}" class="project-link-simple">${p.pageLinkText || 'Details'} <i class="bi bi-arrow-right"></i></a>` : ''}
-              ${p.link !== '#' ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link-simple${p.pageLink ? ' project-link-secondary' : ''}">${p.linkText} <i class="bi bi-arrow-up-right"></i></a>` : `<span class="text-secondary" style="font-size:0.84rem;">${p.linkText}</span>`}
+              ${p.liveLink ? `<a href="${p.liveLink}" target="_blank" rel="noopener noreferrer" class="project-link-simple">${p.liveLinkText || 'Live Site'} <i class="bi bi-arrow-up-right"></i></a>` : ''}
+              ${p.link !== '#' ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link-simple${hasPrimaryLink ? ' project-link-secondary' : ''}">${p.linkText} <i class="bi bi-arrow-up-right"></i></a>` : `<span class="text-secondary" style="font-size:0.84rem;">${p.linkText}</span>`}
             </div>
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
+    applyProjectVisibility();
   }
 
   // Render Compact Certifications List
@@ -1226,6 +1394,35 @@ function renderSimplePortfolio() {
   }
 }
 
+function applyProjectVisibility() {
+  const cards = document.querySelectorAll('.project-card-item');
+  cards.forEach((card, idx) => {
+    const cat = card.getAttribute('data-category');
+    const matchesCategory = activeProjectFilter === 'all' || cat === activeProjectFilter;
+    const withinLimit = activeProjectFilter !== 'all' || showAllProjects || idx < PROJECTS_INITIAL_VISIBLE;
+
+    if (matchesCategory && withinLimit) {
+      card.classList.remove('d-none-important');
+    } else {
+      card.classList.add('d-none-important');
+    }
+  });
+
+  const moreWrap = document.getElementById('projects-more-wrap');
+  const toggleBtn = document.getElementById('projects-toggle-btn');
+  if (moreWrap && toggleBtn) {
+    if (activeProjectFilter === 'all' && PROJECTS.length > PROJECTS_INITIAL_VISIBLE) {
+      moreWrap.classList.remove('d-none-important');
+      toggleBtn.textContent = showAllProjects
+        ? 'Show fewer'
+        : `Show all ${PROJECTS.length} projects`;
+      toggleBtn.setAttribute('aria-expanded', showAllProjects ? 'true' : 'false');
+    } else {
+      moreWrap.classList.add('d-none-important');
+    }
+  }
+}
+
 // Handle Project Filter Bindings
 function bindProjectFilters() {
   const tabs = document.querySelectorAll('.filter-tab-btn');
@@ -1234,19 +1431,18 @@ function bindProjectFilters() {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
 
-      const filter = tab.getAttribute('data-filter');
-      const cards = document.querySelectorAll('.project-card-item');
-
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.classList.remove('d-none-important');
-        } else {
-          card.classList.add('d-none-important');
-        }
-      });
+      activeProjectFilter = tab.getAttribute('data-filter') || 'all';
+      applyProjectVisibility();
     });
   });
+
+  const toggleBtn = document.getElementById('projects-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAllProjects = !showAllProjects;
+      applyProjectVisibility();
+    });
+  }
 }
 
 // ==========================================================================
